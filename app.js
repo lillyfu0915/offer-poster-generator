@@ -2,8 +2,8 @@ const canvas = document.querySelector('#poster');
 const ctx = canvas.getContext('2d');
 const defaults = {
   student: 'Alex',
-  schoolZh: '北极星大学',
-  schoolEn: 'Polaris University',
+  schoolZh: '示例大学',
+  schoolEn: 'Example University',
   programZh: '数据科学硕士',
   programEn: 'Master of Data Science',
   gpa: '3.7/4.0',
@@ -30,6 +30,10 @@ const frames = {
 
 const gold = '#e6b659';
 const white = '#f7f4ed';
+const template = new Image();
+template.src = 'assets/nova-poster-base.png';
+const demoCampus = new Image();
+demoCampus.src = 'assets/us-flag-demo.svg';
 const campusBuffer = document.createElement('canvas');
 campusBuffer.width = frames.campus.w;
 campusBuffer.height = frames.campus.h;
@@ -61,75 +65,6 @@ function drawBadgeText() {
   fitText(line2, { x: 846, y: 642, w: 96, h: 22 }, { max: 14, min: 8, color: gold, align: 'center', family: '"PingFang SC", sans-serif', weight: '700' });
   fitText(state.ranking, { x: 850, y: 667, w: 88, h: 55 }, { max: 46, min: 22, color: gold, align: 'center', family: 'Arial, sans-serif', weight: '800' });
   ctx.restore();
-}
-
-function drawNeutralBase() {
-  ctx.textBaseline = 'alphabetic';
-  const bg = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-  bg.addColorStop(0, '#041b2b');
-  bg.addColorStop(0.58, '#06263a');
-  bg.addColorStop(1, '#03131f');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  ctx.fillStyle = 'rgba(230,182,89,.05)';
-  for (let i = 0; i < 12; i += 1) ctx.beginPath(), ctx.arc(820 + i * 22, 1450 - i * 5, 5, 0, Math.PI * 2), ctx.fill();
-
-  ctx.fillStyle = white;
-  ctx.font = '700 26px Arial, sans-serif';
-  ctx.fillText('NOVA', 48, 66);
-  ctx.fillStyle = gold;
-  ctx.font = '500 15px Arial, sans-serif';
-  ctx.fillText('ADMISSIONS LAB', 48, 92);
-
-  ctx.fillStyle = gold;
-  ctx.font = '700 132px Georgia, serif';
-  ctx.fillText('2027', 44, 218);
-  ctx.font = '700 104px Georgia, serif';
-  ctx.fillText('OFFER', 44, 338);
-  ctx.font = '700 76px "Songti SC", serif';
-  ctx.fillText('捷报', 48, 444);
-  ctx.strokeStyle = gold;
-  ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(48, 515); ctx.lineTo(420, 515); ctx.stroke();
-  fitText('全球录取捷报，再创佳绩！', { x: 48, y: 522, w: 372, h: 42 }, { max: 25, min: 16, color: gold, family: '"Songti SC", serif' });
-
-  ctx.fillStyle = gold;
-  ctx.font = '600 27px "Songti SC", serif';
-  ctx.fillText('成功斩获', 160, 735);
-  ctx.strokeStyle = 'rgba(230,182,89,.75)';
-  ctx.strokeRect(48, 1070, 370, 274);
-  ctx.fillStyle = 'rgba(230,182,89,.8)';
-  ctx.fillRect(62, 1152, 340, 1);
-  ctx.fillRect(62, 1245, 340, 1);
-
-  ctx.fillStyle = 'rgba(255,255,255,.75)';
-  ctx.font = '400 21px Arial, sans-serif';
-  ctx.fillText('GPA / Academic Record', 154, 1100);
-  ctx.fillText('Undergraduate Major', 154, 1188);
-  ctx.fillText('Standardized Test', 154, 1278);
-
-  ctx.fillStyle = '#fff';
-  ctx.beginPath();
-  ctx.roundRect(frames.letter.x, frames.letter.y, frames.letter.w, frames.letter.h, frames.letter.radius);
-  ctx.fill();
-  ctx.strokeStyle = gold;
-  ctx.lineWidth = 5;
-  ctx.stroke();
-  ctx.fillStyle = '#183a55';
-  ctx.font = '700 24px Arial, sans-serif';
-  ctx.fillText('SAMPLE ADMISSION LETTER', 500, 750);
-  ctx.fillStyle = '#6b7780';
-  ctx.font = '18px Georgia, serif';
-  ctx.fillText('Upload an admission letter to replace this placeholder.', 500, 800);
-  for (let y = 850; y < 1260; y += 42) {
-    ctx.fillStyle = y % 84 ? '#d8dde1' : '#b9c3ca';
-    ctx.fillRect(500, y, 390 - ((y / 42) % 3) * 45, 8);
-  }
-
-  ctx.strokeStyle = gold;
-  ctx.beginPath(); ctx.moveTo(450, 1432); ctx.quadraticCurveTo(750, 1448, 1008, 1372); ctx.stroke();
-  fitText('DESIGN YOUR NEXT MILESTONE', { x: 485, y: 1450, w: 470, h: 48 }, { max: 31, min: 18, color: gold, align: 'center', family: 'Georgia, serif', weight: '600' });
 }
 
 function roundedRectPath(box) {
@@ -187,20 +122,13 @@ function drawCampusImage() {
 }
 
 function drawBadgeArtwork() {
+  if (!template.complete || !template.naturalWidth) return;
   ctx.save();
   ctx.globalCompositeOperation = 'source-over';
   ctx.beginPath();
   ctx.arc(894, 665, 82, 0, Math.PI * 2);
-  ctx.fillStyle = '#071a26';
-  ctx.fill();
-  ctx.lineWidth = 7;
-  ctx.strokeStyle = gold;
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(894, 665, 69, 0, Math.PI * 2);
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = 'rgba(230,182,89,.75)';
-  ctx.stroke();
+  ctx.clip();
+  ctx.drawImage(template, 812, 583, 164, 164, 812, 583, 164, 164);
   ctx.restore();
 }
 
@@ -226,7 +154,8 @@ function drawLetterImage() {
 
 function render() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  drawNeutralBase();
+  if (!template.complete || !template.naturalWidth) return;
+  ctx.drawImage(template, 0, 0, canvas.width, canvas.height);
   // Fixed z-order: campus at the back, letter above it, badge above all images.
   drawCampusImage();
   drawLetterImage();
@@ -234,24 +163,29 @@ function render() {
 
   // Entire line is redrawn from a clean background, so no fixed word is masked.
   fitText('恭喜', { x: 47, y: 640, w: 98, h: 54 }, { max: 42, min: 32, color: white, family: '"Songti SC", "STSong", serif', weight: '600' });
-  fitText(state.student, { x: 156, y: 640, w: 140, h: 54 }, { max: 43, min: 18, color: gold, family: 'Georgia, serif', weight: '600' });
+  fitText(state.student, { x: 145, y: 640, w: 160, h: 54 }, { max: 43, min: 18, color: gold, align: 'center', family: 'Georgia, serif', weight: '600' });
   fitText('同学', { x: 310, y: 640, w: 105, h: 54 }, { max: 42, min: 32, color: white, family: '"Songti SC", "STSong", serif', weight: '600' });
 
   // School bilingual block.
-  fitText(state.schoolZh, { x: 47, y: 800, w: 370, h: 52 }, { max: 43, min: 19, color: gold, family: '"Songti SC", "STSong", serif', weight: '600' });
-  fitText(state.schoolEn, { x: 48, y: 853, w: 370, h: 40 }, { max: 27, min: 13, color: gold, family: 'Georgia, serif' });
+  fitText(state.schoolZh, { x: 47, y: 800, w: 370, h: 52 }, { max: 43, min: 19, color: gold, align: 'center', family: '"Songti SC", "STSong", serif', weight: '600' });
+  fitText(state.schoolEn, { x: 48, y: 853, w: 370, h: 40 }, { max: 27, min: 13, color: gold, align: 'center', family: 'Georgia, serif' });
 
   // Program block, leaving the statistics icon intact.
   fitText(state.programZh, { x: 123, y: 966, w: 306, h: 34 }, { max: 25, min: 14, color: white, family: '"PingFang SC", sans-serif' });
   fitText(state.programEn, { x: 123, y: 1001, w: 306, h: 31 }, { max: 18, min: 10, color: gold, family: 'Georgia, serif' });
 
   // Academic values only; static row labels and icons remain fixed.
-  fitText(state.gpa, { x: 155, y: 1112, w: 182, h: 30 }, { max: 25, min: 14, color: white, family: 'Arial, sans-serif' });
-  fitText(state.major, { x: 153, y: 1201, w: 210, h: 38 }, { max: 23, min: 13, color: white, family: '"PingFang SC", sans-serif' });
-  fitText(state.test, { x: 154, y: 1291, w: 181, h: 31 }, { max: 24, min: 14, color: white, family: 'Arial, sans-serif' });
+  fitText(state.gpa, { x: 155, y: 1130, w: 182, h: 30 }, { max: 25, min: 14, color: white, family: 'Arial, sans-serif' });
+  fitText(state.major, { x: 153, y: 1220, w: 210, h: 34 }, { max: 23, min: 13, color: white, family: '"PingFang SC", sans-serif' });
+  fitText(state.test, { x: 154, y: 1310, w: 181, h: 30 }, { max: 24, min: 14, color: white, family: 'Arial, sans-serif' });
 
   drawBadgeText();
 }
+template.addEventListener('load', render);
+demoCampus.addEventListener('load', () => {
+  if (!imageState.campus.image) imageState.campus.image = demoCampus;
+  render();
+});
 render();
 
 document.querySelectorAll('[data-field]').forEach((input) => {
