@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOVA Offer Poster Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">NOVA ADMISSIONS LAB</p>
+        <h1>Offer Poster Studio</h1>
+      </div>
+      <div class="status"><span></span>Portfolio Demo</div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="step">STEP 02</p>
+            <h2>文字信息</h2>
+          </div>
+          <button id="resetBtn" class="ghost" type="button">恢复默认</button>
+        </div>
+
+        <section class="form-section">
+          <label>
+            <span>学生英文名</span>
+            <input data-field="student" value="Alex" />
+          </label>
+
+          <div class="pair">
+            <label>
+              <span>院校中文名</span>
+              <input data-field="schoolZh" value="北极星大学" />
+            </label>
+            <label>
+              <span>院校英文名</span>
+              <input data-field="schoolEn" value="Polaris University" />
+            </label>
+          </div>
+          <p class="hint">院校名称使用固定宽度，超长时自动缩小字号。</p>
+
+          <div class="pair">
+            <label>
+              <span>录取专业（中文）</span>
+              <input data-field="programZh" value="数据科学硕士" />
+            </label>
+            <label>
+              <span>录取专业（英文）</span>
+              <input data-field="programEn" value="Master of Data Science" />
+            </label>
+          </div>
+
+          <div class="three">
+            <label>
+              <span>GPA / 在校成绩</span>
+              <input data-field="gpa" value="3.7/4.0" />
+            </label>
+            <label>
+              <span>本科专业</span>
+              <input data-field="major" value="应用数学" />
+            </label>
+            <label>
+              <span>标化考试成绩</span>
+              <input data-field="test" value="GRE 325" />
+            </label>
+          </div>
+        </section>
+
+        <section class="form-section badge-fields">
+          <div class="section-title">
+            <h3>排名徽章</h3>
+            <span>可变量</span>
+          </div>
+          <label>
+            <span>徽章标题</span>
+              <input data-field="rankingTitle" value="2027 Global Ranking" />
+          </label>
+          <label>
+            <span>排名数字</span>
+            <input data-field="ranking" value="15" inputmode="numeric" />
+          </label>
+        </section>
+
+        <section class="form-section image-controls">
+          <div class="section-title">
+            <h3>图片框调整</h3>
+            <span>框位固定</span>
+          </div>
+
+          <div class="image-card" data-image-panel="campus">
+            <div class="image-card-head">
+              <div>
+                <strong>院校标志性建筑</strong>
+                <small>右上背景图片框</small>
+              </div>
+              <div class="image-actions"><button class="clear-image" type="button" data-clear-image="campus">重置</button><label class="upload-btn">上传图片<input id="campusUpload" type="file" accept="image/*" /></label></div>
+            </div>
+            <label class="slider-label"><span>缩放</span><output id="campusScaleOut">100%</output><input id="campusScale" type="range" min="100" max="300" value="100" /></label>
+            <div class="slider-pair">
+              <label class="slider-label"><span>水平</span><input id="campusX" type="range" min="-200" max="200" value="0" /></label>
+              <label class="slider-label"><span>垂直</span><input id="campusY" type="range" min="-200" max="200" value="0" /></label>
+            </div>
+            <button class="select-frame active" type="button" data-select-frame="campus">在预览中拖拽建筑图</button>
+          </div>
+
+          <div class="image-card" data-image-panel="letter">
+            <div class="image-card-head">
+              <div>
+                <strong>录取信</strong>
+                <small>固定 Letter Size 图片框</small>
+              </div>
+              <div class="image-actions"><button class="clear-image" type="button" data-clear-image="letter">重置</button><label class="upload-btn">上传图片<input id="letterUpload" type="file" accept="image/*" /></label></div>
+            </div>
+            <label class="slider-label"><span>缩放</span><output id="letterScaleOut">100%</output><input id="letterScale" type="range" min="100" max="300" value="100" /></label>
+            <div class="slider-pair">
+              <label class="slider-label"><span>水平</span><input id="letterX" type="range" min="-200" max="200" value="0" /></label>
+              <label class="slider-label"><span>垂直</span><input id="letterY" type="range" min="-200" max="200" value="0" /></label>
+            </div>
+            <button class="select-frame" type="button" data-select-frame="letter">在预览中拖拽录取信</button>
+          </div>
+          <p class="hint drag-hint">选择图层后，可直接在右侧海报上拖拽。图片框本身不会移动。</p>
+        </section>
+
+        <div class="export-card">
+          <div>
+            <strong>导出演示海报</strong>
+            <span>1008 × 1560 px · PNG</span>
+          </div>
+          <button id="downloadBtn" type="button">下载 PNG</button>
+        </div>
+        <p id="exportStatus" class="export-status" role="status"></p>
+      </aside>
+
+      <section class="preview-shell">
+        <div class="preview-head">
+          <div>
+            <p class="step">LIVE PREVIEW</p>
+            <h2>实时预览</h2>
+          </div>
+          <div class="zoom-note"><span class="ready-dot"></span>1008 × 1560 px</div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="poster" width="1008" height="1560"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
