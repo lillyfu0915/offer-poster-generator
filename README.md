@@ -11,7 +11,7 @@ A privacy-safe, browser-based admission poster generator built with native HTML,
 - Live 1008 × 1560 poster preview
 - Fixed campus-photo and US Letter admission-letter frames
 - Drag, zoom and reposition uploaded images
-- Soft edge blending for campus photography
+- Four-edge blending with vivid campus-photo enhancement
 - Automatic font shrinking inside fixed bilingual text regions
 - Explicit image stacking: campus → letter → ranking badge
 - One-click high-resolution PNG export

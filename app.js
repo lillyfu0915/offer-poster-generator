@@ -95,26 +95,24 @@ function drawCampusImage() {
 
   campusCtx.clearRect(0, 0, box.w, box.h);
   campusCtx.globalCompositeOperation = 'source-over';
+  campusCtx.save();
+  campusCtx.filter = 'saturate(1.18) brightness(1.06) contrast(1.10)';
   campusCtx.drawImage(layer.image, x, y, w, h);
+  campusCtx.restore();
 
-  // Keep the right side crisp while softly merging the left edge into the navy template.
+  // Softly merge all four edges into the poster background.
   campusCtx.globalCompositeOperation = 'destination-in';
-  const fade = campusCtx.createLinearGradient(0, 0, 190, 0);
-  fade.addColorStop(0, 'rgba(0,0,0,0)');
-  fade.addColorStop(0.28, 'rgba(0,0,0,0.18)');
-  fade.addColorStop(0.72, 'rgba(0,0,0,0.9)');
-  fade.addColorStop(1, 'rgba(0,0,0,1)');
-  campusCtx.fillStyle = fade;
-  campusCtx.fillRect(0, 0, box.w, box.h);
-
-  // Fade the bottom into the template as well, avoiding a visible horizontal cut.
-  const bottomFade = campusCtx.createLinearGradient(0, 550, 0, box.h);
-  bottomFade.addColorStop(0, 'rgba(0,0,0,1)');
-  bottomFade.addColorStop(0.48, 'rgba(0,0,0,0.82)');
-  bottomFade.addColorStop(0.8, 'rgba(0,0,0,0.3)');
-  bottomFade.addColorStop(1, 'rgba(0,0,0,0)');
-  campusCtx.fillStyle = bottomFade;
-  campusCtx.fillRect(0, 0, box.w, box.h);
+  const edgeFades = [
+    { gradient: campusCtx.createLinearGradient(0, 0, 190, 0), stops: [[0, 0], [.28, .18], [.72, .9], [1, 1]] },
+    { gradient: campusCtx.createLinearGradient(box.w, 0, box.w - 42, 0), stops: [[0, .18], [.5, .78], [1, 1]] },
+    { gradient: campusCtx.createLinearGradient(0, 0, 0, 44), stops: [[0, .2], [.5, .8], [1, 1]] },
+    { gradient: campusCtx.createLinearGradient(0, box.h, 0, box.h - 138), stops: [[0, 0], [.28, .22], [.72, .88], [1, 1]] },
+  ];
+  edgeFades.forEach(({ gradient, stops }) => {
+    stops.forEach(([position, alpha]) => gradient.addColorStop(position, `rgba(0,0,0,${alpha})`));
+    campusCtx.fillStyle = gradient;
+    campusCtx.fillRect(0, 0, box.w, box.h);
+  });
   campusCtx.globalCompositeOperation = 'source-over';
 
   ctx.globalCompositeOperation = 'source-over';
